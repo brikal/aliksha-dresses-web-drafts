@@ -1,0 +1,758 @@
+PAGE 1:
+Smart Farming Task Automation System
+Presented by :
+• Ronak Chavada
+Under the Guidance of:
+• Ms.Priti Tilwani
+Department of Computer Science Gujarat University
+Master of Computer Application Semester – 4
+Department of Computer science
+
+PAGE 2:
+Smart Farming Task
+Automation System
+AI-Powered Farm Management for Indian Agriculture
+Developer
+Ronak Chavada
+Domain
+AI / ML Engineering
+Stack
+Django · Celery · PyTorch · Groq · 
+ChromaDB
+Target
+Indian Farmers (Gujarat)
+Department of Computer Science 
+
+PAGE 3:
+Agenda
+What we will cover today
+01
+Problem Statement
+What challenges Indian farmers face today
+02
+Project Overview
+What this system does and for whom
+03
+Technology Stack
+Every tool used and why
+04
+System Architecture
+How all pieces connect
+05
+Core Features
+Farm, task, and resource management
+06
+AI & ML Features
+Disease detection, yield prediction, pest risk
+07
+Agentic AI
+Weather agent, RAG chatbot, auto-scheduling
+08
+Database Design
+Models and relationships
+09
+Security & Performance
+How the system is protected and optimized
+10
+Demo Flow
+Live walkthrough of the wow moment
+11
+Results & Conclusion
+What was achieved
+Department of Computer Science 
+
+PAGE 4:
+Problem Statement
+Challenges faced by small and medium Indian farmers
+No Structured Task System
+Farmers manage irrigation, fertilizing, 
+harvesting entirely from memory or paper. 
+Missed tasks cost yield.
+Weather Disrupts Plans
+A scheduled irrigation on a rainy day wastes 
+water and time. No system auto-adjusts for 
+weather.
+Disease Identification
+Crop disease needs expert diagnosis. Rural 
+farmers have no access to agronomists -
+damage spreads.
+No Yield Data
+Farmers cannot predict harvest quantity. 
+Selling decisions are made blindly without 
+price or yield insight.
+Market Price Blindness
+Farmers sell at harvest time regardless of 
+price. No awareness of mandi trends means 
+losses.
+AI Is Not Accessible
+Existing agritech is in English, requires 
+expensive subscriptions, or is designed for 
+industrial farms.
+Department of Computer Science 
+
+PAGE 5:
+Project Overview
+What is the Smart Farming Task Automation System?
+A full-stack AI/ML web application that automates farm task management, provides intelligent crop advisory, detects plant diseases using 
+computer vision, predicts yield with machine learning, and autonomously reschedules tasks based on live weather data - all built for Indian 
+farmers at zero cost.
+22
+Total Features
+14
+Django Apps
+10
+AI/ML Techniques
+₹0
+Total Budget
+8000+
+Lines of Code
+2–3
+Days to Build
+Project Type
+Full-Stack Web Application with AI/ML Integration
+Target Users
+Small/medium farmers (1–20 acres), Android smartphone users, Gujarat, India
+Key Problem Solved
+Manual farm management → AI-driven automation with explainable decisions
+Deployment
+Django + Celery + Redis + PostgreSQL
+Department of Computer Science 
+
+PAGE 6:
+Technology Stack
+Every tool chosen for a reason - all free, all production-grade
+Backend
+Django 5.x
+Django REST Framework
+Celery 5.x
+Redis 7
+Flower (monitoring)
+AI / ML
+PyTorch + torchvision
+Scikit-learn + XGBoost
+LangChain + ChromaDB
+Groq API (Llama 3.3 70B)
+SHAP (Explainable AI)
+Frontend
+Django Templates
+HTMX 2.x
+Tailwind CSS + DaisyUI
+Chart.js
+Leaflet.js (Maps)
+Data & Ops
+PostgreSQL / SQLite
+sentence-transformers
+GitHub Actions CI/CD
+Docker + Compose
+Render + Neon.tech
+Department of Computer Science 
+
+PAGE 7:
+System Architecture
+Four-layer architecture with asynchronous intelligence
+Presentation Layer
+Django Templates · HTMX · Tailwind · DaisyUI · Chart.js · Leaflet.js
+Application Layer
+Django Views · DRF APIs · 14 Apps · URL Routing · Auth (Allauth)
+Intelligence Layer
+Celery Workers · ML Models · RAG Pipeline · Groq LLM · Weather Agent
+Data Layer
+PostgreSQL · Redis (Cache + Queue) · ChromaDB (Vectors) · Local Filesystem
+Key Design Decision: Django monolith with Celery async layer. All AI/ML heavy work runs in background workers - web requests never block waiting for model inference.
+Open-Meteo
+Weather API
+Groq API
+LLM Inference
+Agmarknet
+Market Prices
+ChromaDB
+Vector Store
+Department of Computer Science 
+
+PAGE 8:
+Django App Structure
+14 apps, each handling one domain - clean separation of concerns
+farms/
+Farm, Field, CropType, Season - core geography
+tasks/
+FarmTask, TaskLog, WeatherAlert - task lifecycle
+resources/
+Worker, Machine, WaterSource - farm assets
+scheduler/
+OR-Tools optimizer, calendar view
+agents/
+Celery weather agent, auto-reschedule
+ml_engine/
+Yield, pest, priority, fertilizer ML models
+cv_module/
+PyTorch disease detection, image upload
+ai_advisor/
+RAG chatbot, Groq client, ChromaDB
+integrations/
+Open-Meteo weather, Agmarknet scraper
+analytics/
+Market prices, yield records, chart data
+notifications/
+Alerts, activity log, Django signals
+reports/
+LLM-generated summaries, export
+accounts/
+Allauth auth, farmer profiles
+dashboard/
+Main dashboard aggregation view
+Department of Computer Science 
+
+PAGE 9:
+Core Farm Management Features
+The foundation - works without any AI
+Farm & Field Registry
+Register multiple farms with GPS (map picker or current location button). 
+Add fields, set soil type, area, and active crop. Tracks Kharif, Rabi, Zaid 
+seasons.
+Task Lifecycle Manager
+Create tasks with 11 types (irrigation, harvesting, weeding...). Assign 
+workers and machines. HTMX updates task status without page reload. 
+Full audit log.
+Worker & Resource Manager
+Track workers by role and availability. Log machines with status (available, 
+in use, maintenance). Monitor borewell, canal, tank water levels.
+Crop Calendar
+Visual progress bar per field from planting to harvest date. Color-coded 
+countdown - red under 14 days, yellow under 30. CropType stores growing 
+days and water needs.
+Department of Computer Science 
+
+PAGE 10:
+Task Board - HTMX Interactivity
+Feels like a modern app, runs on plain Django templates
+Why HTMX instead of React?
+React requires Node.js, npm builds, and a separate API. HTMX sends HTML fragments over HTTP - no build step, no JavaScript framework, same Django 
+views.
+hx-post + hx-swap
+Clicking 'Mark Complete' sends a POST and swaps only the task row - no full page reload
+hx-get + hx-trigger
+Filter dropdowns auto-reload the task list when changed - zero JavaScript written
+hx-indicator
+Loading spinner appears on the row while the server responds - feels instant on mobile
+Farm → Field cascade
+Selecting a farm in the task form triggers HTMX to load only that farm's fields and workers
+Department of Computer Science 
+
+PAGE 11:
+Task Board - HTMX Interactivity
+Department of Computer Science 
+
+PAGE 12:
+Machine Learning Models
+Four scikit-learn models trained and served in production
+Yield Predictor
+Random Forest Regressor
+yield_model.pkl
+Inputs: Crop type, soil, area, rainfall, temperature, fertilizer
+Output: Predicted yield in kg/acre
+SHAP values
+explain each
+prediction
+Pest Risk Classifier
+Random Forest Classifier
+pest_model.pkl
+Inputs: Crop, temperature, humidity, growth stage, season
+Output: Risk probability 0.0 – 1.0
+SHAP values
+explain each
+prediction
+Task Priority Scorer
+Gradient Boosting
+priority_model.pkl
+Inputs: Task type, days until due, weather risk, crop stage
+Output: Priority score 1–5
+SHAP values
+explain each
+prediction
+Fertilizer Recommender
+Decision Tree Regressor
+fertilizer_model.pkl
+Inputs: Crop, soil type, growth stage, previous yield
+Output: N, P, K quantities in kg/acre
+SHAP values
+explain each
+prediction
+Department of Computer Science 
+
+PAGE 13:
+Crop Disease Detection - Computer Vision
+PyTorch CNN detecting 38 diseases from a leaf photo
+Model Details
+Architecture:
+ResNet-50 (pre-trained ImageNet)
+Dataset:
+PlantVillage - 54,000 images
+Disease Classes:
+38 across 14 crop types
+Input Size:
+224 × 224 pixels (RGB)
+Model File:
+disease_model.pt
+Download:
+python manage.py 
+download_disease_model
+1
+Farmer uploads leaf photo via /cv/ page (JPG/PNG)
+2
+Image saved to media/disease_detections/ with date folder
+3
+PIL opens image → resize to 224×224 → ImageNet normalization
+4
+torch.no_grad() inference → class probabilities output
+5
+Top class decoded → disease name + treatment recommendation
+6
+Result stored in DiseaseDetection model with confidence %
+7
+HTMX swaps only the result card - no full page reload
+Department of Computer Science 
+
+PAGE 14:
+Crop Disease Detection - Computer Vision
+Department of Computer Science 
+
+PAGE 15:
+Weather Agent - Agentic AI
+The system that senses, decides, acts, and explains - autonomously
+This is the most impressive part of the system. The weather agent runs every 6 hours via Celery Beat and autonomously reschedules irrigation tasks when 
+rain is detected - no human needed.
+1. Trigger
+Celery Beat fires every 6 hours OR user clicks 'Run Agent Now'
+2. Fetch Weather
+Open-Meteo API → 72-hour forecast for each farm's GPS coordinates
+3. Find At-Risk Tasks
+Query: IRRIGATION tasks in next 3 days with status=PENDING
+4. Check Rain
+If rain probability > 70% on scheduled date → flag task
+5. Find New Date
+Scan next 7 days → find earliest day with rain probability < 30%
+6. Reschedule
+Update task status → RESCHEDULED, save original_date, set new date
+7. Log Reason
+TaskLog entry: ai_generated=True, reason = 'Rain 85% on Friday (Open-Meteo)'
+8. Alert Farmer
+WeatherAlert + Notification created → appears in notification dropdown
+Sense → Decide → Act → Explain - this closed loop is what makes it agentic AI, not just a scheduler.
+Department of Computer Science 
+
+PAGE 16:
+Weather Agent - Agentic AI
+Department of Computer Science 
+
+PAGE 17:
+RAG-Based AI Crop Advisor Chatbot
+Retrieval-Augmented Generation - answers grounded in real farm knowledge
+Knowledge Base
+crop_guide.txt
+fertilizer_guide.txt
+gujarat_farming.txt
+irrigation_guide.txt
+pest_diseases.txt
+weather_farming.txt
+1
+User Question
+Farmer types: 'My tomato leaves are yellow'
+2
+Embed Query
+sentence-transformers converts question to 384-dim vector
+3
+ChromaDB Search
+Cosine similarity search → returns top 5 relevant chunks
+4
+Build Prompt
+Chunks injected into Groq system prompt as context
+5
+Groq LLM
+Llama 3.3 70B generates grounded answer from context
+6
+Chat Response
+Answer shown in UI - cites which knowledge file was used
+Why RAG? Pure LLM hallucinates. RAG grounds every answer in the knowledge base - no invented farming advice.
+Department of Computer Science 
+
+PAGE 18:
+RAG-Based AI Crop Advisor Chatbot
+Department of Computer Science 
+
+PAGE 19:
+OR-Tools Task Scheduler
+Constraint optimization - goes beyond simple task sorting
+The scheduler module uses Google OR-Tools CP-SAT solver to optimally arrange tasks across a 7-day planning horizon, respecting multiple constraints 
+simultaneously.
+Worker Conflicts
+Avoids scheduling the same worker in two tasks on the same day
+Machine Booking
+Prevents double-booking of tractor, pump, or sprayer
+Priority Ordering
+Higher priority tasks are scheduled earlier in the window
+Weather Penalty
+Tasks on forecasted rain days receive a penalty score
+Resource Match
+Only assigns machines a worker is qualified to operate
+Deadline Respect
+Harvest and time-critical tasks are locked to fixed windows
+Department of Computer Science 
+
+PAGE 20:
+OR-Tools Task Scheduler
+Department of Computer Science 
+
+PAGE 21:
+Analytics & Market Price Tracker
+Data-driven farming decisions - Chart.js + Agmarknet scraping
+45
+22
+28
+35
+82
+38
+54
+61
+0
+20
+40
+60
+80
+100
+Cotton
+Wheat
+Tomato
+Groundnut
+Yield vs Cost - Kharif 2024 (Patel Agro
+Farm)
+Cost (₹ thousands)
+Revenue (₹ thousands)
+Live Mandi Prices
+Cotton
+₹6,500
+/quintal
+Ahmedabad APMC
+Wheat
+₹2,200
+/quintal
+Anand Mandi
+Tomato
+₹1,800
+/quintal
+Surat Mandi
+Onion
+₹2,800
+/quintal
+Rajkot APMC
+Groundnut
+₹5,200
+/quintal
+Junagadh Mandi
+SHAP Explanations
+Every yield prediction shows which factors 
+contributed most - transparent AI
+Sell Timing
+Compares current price vs 30-day average -
+flags good time to sell
+Agmarknet Scraper
+BeautifulSoup scrapes Indian government 
+mandi portal daily for real prices
+Department of Computer Science 
+
+PAGE 22:
+Analytics & Market Price Tracker
+Department of Computer Science 
+
+PAGE 23:
+Notifications & Alert Engine
+Django signals power real-time alerts without polling
+Every important event in the system automatically creates a Notification. No polling, no manual triggering - Django signals fire when model instances are 
+saved.
+TASK_OVERDUE
+Any PENDING task where scheduled_date < today triggers an overdue alert
+WEATHER_ALERT
+Weather agent creates alert when rain probability > 70% on a farm
+PEST_RISK
+Pest classifier score > 0.7 triggers pest outbreak warning for the field
+HARVEST_REMINDER
+Expected harvest date within 7 days creates a reminder notification
+TASK_RESCHEDULED
+Auto-reschedule by weather agent creates notification with full reason
+RESOURCE_LOW
+Water source level below 20% triggers resource alert for farm owner
+Activity Log records every action - task created, status changed, agent fired, model predicted - with timestamp and actor.
+Department of Computer Science 
+
+PAGE 24:
+Notifications & Alert Engine
+Department of Computer Science 
+
+PAGE 25:
+Database Design
+PostgreSQL (production) / SQLite (development) - Django ORM
+Model
+Key Fields
+Relationships
+Farm
+name, location, village, district, state, lat/lng, total_area_acres
+FK → User (owner)
+Field
+area_acres, soil_type (6 choices), planting_date, harvest_date, is_irrigated
+FK → Farm, FK → CropType
+FarmTask
+task_type (11), status (6), priority (1–5), weather_risk_flag, reschedule_reason, 
+ai_priority_score
+FK → Farm, Field, Worker, Machine, User
+TaskLog
+action, performed_by, reason, ai_generated, timestamp
+FK → FarmTask (immutable audit trail)
+Worker
+name, role (4 choices), phone, daily_wage, is_available
+FK → Farm
+YieldRecord
+actual_yield_kg, predicted_yield_kg, total_cost_inr, revenue_inr, rainfall_mm
+FK → Field, CropType
+MarketPrice
+price_per_quintal, min_price, max_price, market_name, state, recorded_date
+FK → CropType
+Notification
+notification_type (7), title, message, is_read
+FK → User, Farm
+Key design: TaskLog is immutable - once created, never edited. This ensures full auditability of AI decisions.
+Department of Computer Science 
+
+PAGE 26:
+Security Implementation
+Production-grade security at zero cost
+Authentication
+Django Allauth handles login, signup, password reset. Session-based auth 
+for web, JWT for API endpoints.
+Authorization
+Every ORM query is filtered by request.user's farms. Farm A data is 
+completely invisible to Farm B's owner.
+Rate Limiting
+django-ratelimit prevents brute force on login and API endpoints. 
+Configurable per view.
+CSRF Protection
+Django's built-in CSRF middleware protects all form submissions. HTMX 
+correctly sends CSRF tokens.
+Security Headers
+django-csp enforces Content Security Policy - restricts which scripts can 
+run on the page.
+Input Sanitization
+django-bleach strips dangerous HTML from user inputs. Form validation 
+rejects malformed data.
+Secrets Management
+python-decouple reads from .env file - API keys and DB credentials never 
+hardcoded in source.
+Data Isolation
+Multi-tenant by design. Superuser can see all, regular farmers see only 
+their own farms and tasks.
+Department of Computer Science 
+
+PAGE 27:
+Performance Optimizations
+Fast enough for rural Indian mobile connections
+Redis Caching
+django-redis caches dashboard queries for 5–15 min. Dashboard hits 6+ 
+tables - caching drops load significantly.
+HTMX Partials
+Only the changed HTML fragment is sent over the wire. Marking a task 
+complete sends ~200 bytes, not the whole page.
+WhiteNoise
+Serves compressed, fingerprinted static files directly from Django. No Nginx 
+needed for static files in production.
+select_related()
+All FarmTask list queries use select_related() to fetch Farm, Worker, 
+Machine in one SQL query - no N+1.
+Celery Async
+ML inference, market price scraping, and report generation run in 
+background workers - web requests return instantly.
+DB Indexes
+Indexes on scheduled_date, status, and farm FK. Task board filter queries 
+stay fast even with thousands of tasks.
+Department of Computer Science 
+
+PAGE 28:
+AI / ML Skills Covered
+10 trending techniques - each with real market relevance
+Skill
+Used In
+Computer Vision (CNN)
+Crop disease detection from leaf photos
+Deep Learning (PyTorch)
+ResNet-50 fine-tuned on PlantVillage dataset
+RAG - Retrieval Augmented Gen
+Farm knowledge chatbot with ChromaDB + Groq
+AI Agents (Agentic AI)
+Weather agent autonomously reschedules tasks
+Ensemble ML (XGBoost)
+Yield prediction, pest risk, task priority
+Time-Series Forecasting
+Pest outbreak patterns from weather history
+Explainable AI (SHAP)
+Feature importance for every ML prediction
+LLM Integration (Groq)
+Chatbot + automated farm report generation
+MLOps (Model Serving)
+.pkl models served via DRF REST endpoints
+Constraint Optimization
+OR-Tools CP-SAT for task scheduling
+Department of Computer Science 
+
+PAGE 29:
+Research & Technical Foundations
+Deep Learning for Plant Pathology:
+Reference: "Using Deep Learning for Image-Based Plant Disease Detection" (Mohanty et al., 2016).
+Application: Implemented CNN-based MobileNet architecture for identifying 38 crop diseases using the PlantVillage Open 
+Dataset.
+Retrieval-Augmented Generation (RAG):
+Reference: "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks" (Lewis et al., Meta AI).
+Application: Integrated Sentence-Transformers and ChromaDB to ground AI responses in verified agricultural guidelines, 
+preventing LLM hallucinations.
+Indian Market Intelligence (Agmarknet):
+Reference: "Agricultural Marketing Information Network (AGMARKNET)" – Ministry of Agriculture, Govt. of India.
+Application: Analyzed mandi price volatility data to build a real-time tracking engine for Gujarat APMCs.
+Autonomous Agentic Workflows:
+Reference: "LangGraph & ReAct: Synergizing Reasoning and Acting in LLMs" (Yao et al., 2023).
+Application: Developed Celery-based autonomous agents that monitor weather telemetry and auto-reschedule farm tasks 
+without human intervention.
+Optimization in Agriculture:
+Reference: "Constraint Satisfaction Problems in Resource Scheduling."
+Application: Applied heuristic-based optimization to balance labor, machinery, and daily farm activities.
+Department of Computer Science 
+
+PAGE 30:
+Live Demo Flow
+The wow moment - show this in front of the panel
+This 8-step demo demonstrates the full agentic loop in under 3 minutes.
+01
+Show task board - 'Irrigate North Field' scheduled for Friday
+02
+Open weather panel - Friday shows 85% rain probability
+03
+Click 'Run Weather Agent Now' button on dashboard
+04
+Celery task fires - watch the task move to Thursday in real time
+05
+Activity Log: 'Auto-Rescheduled - Rain 85% Friday (Open-Meteo)' with 
+badge
+06
+Upload a cotton leaf photo → Disease Detection → result in 2 seconds
+07
+Open AI Chatbot → 'My tomato leaves are yellow' → RAG gives grounded answer
+08
+Analytics page → Yield vs Cost chart + SHAP feature importance bars
+Sense → Decide → Act → Explain. This closed loop is what separates this from a CRUD app.
+Department of Computer Science 
+
+PAGE 31:
+Demo Data - What's in the System
+Run: python manage.py seed_data
+Login: username = rony_farmer   |   password = demo1234
+2 Farms
+Patel Agro Farm (Anand, 12.5 acres) + Rony Organic Fields (Surat, 7 acres)
+10 Crops
+Cotton/Kapas, Wheat/Gehun, Rice, Tomato, Onion, Groundnut, Cumin, 
+Bajra, Chilli, Potato
+12 Tasks
+Mix of PENDING, IN_PROGRESS, COMPLETED, RESCHEDULED - one already 
+auto-rescheduled by weather agent
+5 Workers
+Ramesh Patel (Supervisor), Suresh Kumar, Dinesh Shah, Mahesh Verma 
+(Operator), Prakash Yadav
+4 Machines
+Mahindra Tractor, Water Pump 5HP, Knapsack Sprayer, Rotavator (under 
+maintenance)
+5 Prices
+Market prices from Ahmedabad APMC, Anand, Surat, Rajkot, Junagadh 
+mandis
+Department of Computer Science 
+
+PAGE 32:
+What Makes This Project Unique
+Not just another college project
+Real Problem, Real Users
+Designed for actual Indian farmers - acres not hectares, INR not USD, 
+Gujarat context, Android-first. Every design decision has a farmer in mind.
+True Agentic AI
+The weather agent doesn't just notify - it acts. Tasks are rescheduled, 
+reasons are logged, alerts are created. Fully autonomous loop with zero 
+human input.
+Explainable AI
+Every AI decision shows why. SHAP values for ML models. Reasons in 
+activity log. RAG citations. Farmers won't follow advice they don't 
+understand.
+10 AI/ML Techniques
+One project covers CV, DL, RAG, Agents, XGBoost, Time-Series, XAI, LLM, 
+MLOps, and Constraint Optimization. Not one of these is superficial.
+Production-Grade
+Security headers, rate limiting, data isolation, Redis caching, async 
+workers, CI/CD. This isn't demo code - it's built to be deployed and used.
+Zero Cost
+Every single tool is free. Groq (free LLM), Open-Meteo (free weather), 
+ChromaDB (local vectors), Render + Neon (free hosting). ₹0 to run.
+Department of Computer Science 
+
+PAGE 33:
+Limitations & Future Scope
+Honest about what's not done yet - and what comes next
+Current Limitations
+No IoT sensors - all data entered manually or simulated
+ML models trained on synthetic data - accuracy improves with real 
+data
+Disease model best with clear leaf photos - struggles with blurry 
+images
+English only - Hindi and Gujarati not yet supported
+Agmarknet scraper may break if govt portal HTML changes
+Celery requires Redis running separately - extra operational step
+Phase 3 - Future Scope
+IoT Integration - ESP32 sensors posting soil moisture to Django API
+WhatsApp alerts via Twilio - send task reminders directly
+Multilingual - Hindi and Gujarati UI and AI responses
+RL Planner - learns optimal scheduling from farmer feedback over time
+PWA / Offline mode - works without internet in rural areas
+Drone imagery - aerial field scans for large-scale crop health
+Department of Computer Science 
+
+PAGE 34:
+Results & What Was Achieved
+22
+Features Built
+14
+Django Apps
+10
+AI/ML Skills
+4
+ML Models Trained
+38
+Diseases Detectable
+6
+RAG Knowledge Files
+All 6 core farmer problems addressed in one unified platform
+Weather agent works - tested with live Open-Meteo data, auto-
+reschedules correctly
+Disease detection tested on real cotton and wheat leaf photos (see 
+media/ folder)
+RAG chatbot answers farming questions with Gujarat-specific context
+4 ML models trained, serialized, and served via DRF endpoints
+Full security implementation - auth, rate limiting, data isolation, CSP 
+headers
+Demo data seeds a complete farm with workers, tasks, prices in one 
+command
+Activity log makes every AI decision transparent and auditable
+Department of Computer Science 
+
+PAGE 35:
+Conclusion
+The Smart Farming Task Automation System proves that AI and machine learning can be applied to real agricultural problems 
+without expensive hardware, cloud subscriptions, or technical expertise from end users.
+What makes this different is the design philosophy. Every decision was made with a real farmer in mind - the map picker because 
+farmers don't know GPS coordinates, the explainable AI layer because a farmer won't follow advice they don't understand, and the ₹0 
+budget because the solution needs to be sustainable without commercial backing.
+Phase 1 and Phase 2 are complete. The system is structured for extension - adding IoT, multilingual support, or a mobile app in Phase 3 
+requires adding new Django apps without restructuring what already works.
+This is the foundation of something that could genuinely help Indian farmers work smarter.
+Thank you
+Department of Computer Science 
+

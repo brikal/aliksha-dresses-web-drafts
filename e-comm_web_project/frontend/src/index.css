@@ -1,0 +1,177 @@
+/*
+ * ALIKSHA — Global Stylesheet
+ * 
+ * DESIGN SYSTEM:
+ * Uses Tailwind CSS v4 with custom brand tokens.
+ * Colors, fonts, and spacing are defined here as CSS custom properties
+ * and extended into Tailwind via @theme.
+ */
+
+@import "tailwindcss";
+
+/* ----------------------------------------------------------------
+   GOOGLE FONTS
+   ---------------------------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap');
+
+/* ----------------------------------------------------------------
+   TAILWIND v4 THEME — Brand Tokens
+   ---------------------------------------------------------------- */
+@theme {
+  /* Mapped to #45baa1 (Bright Teal/Aquamarine) */
+  --color-teal: #45baa1;
+  --color-teal-dark: #3a9c87;
+  
+  /* Mapped to #1c9687 (Custom Sea Green / Teal) */
+  --color-green-deep: #1c9687;
+  --color-green-deep-light: #2bbdab;
+  
+  /* Mapped to #fbbe1f (Yellow/Gold) */
+  --color-gold: #fbbe1f;
+  --color-gold-dark: #e0a614;
+  
+  /* Text and base background */
+  --color-navy: #111827; /* Dark text for readability */
+  --color-off-white: #FAF8F5; /* Restored original soft background */
+  --color-surface: #FFFFFF;
+  --color-muted: #8A8FA8;
+  --color-border: #E8E3DC;
+
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-accent: 'Cormorant Garamond', serif;
+}
+
+/* ----------------------------------------------------------------
+   BASE STYLES
+   ---------------------------------------------------------------- */
+* {
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-navy);
+  background-color: var(--color-off-white);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-display);
+}
+
+/* ----------------------------------------------------------------
+   MICRO-INTERACTIONS
+   ---------------------------------------------------------------- */
+.btn-primary {
+  transition: transform 80ms ease, box-shadow 200ms ease;
+}
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+.product-card:hover .add-to-cart-btn {
+  opacity: 1;
+  transform: translateY(0);
+}
+.add-to-cart-btn {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: all 200ms ease;
+}
+
+/* ----------------------------------------------------------------
+   PAGE TRANSITIONS
+   ---------------------------------------------------------------- */
+.page-enter {
+  animation: fadeUp 300ms ease forwards;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ----------------------------------------------------------------
+   SKELETON LOADER
+   ---------------------------------------------------------------- */
+.skeleton {
+  background: linear-gradient(90deg, var(--color-border) 25%, #f0ece6 50%, var(--color-border) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* ----------------------------------------------------------------
+   SCROLLBAR
+   ---------------------------------------------------------------- */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-off-white);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-muted);
+}
+
+/* ----------------------------------------------------------------
+   SAFE AREA (iOS bottom bar)
+   ---------------------------------------------------------------- */
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ----------------------------------------------------------------
+   UTILITIES
+   ---------------------------------------------------------------- */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

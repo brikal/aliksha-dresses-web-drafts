@@ -1,0 +1,10 @@
+django
+djangorestframework
+djangorestframework-simplejwt
+django-cors-headers
+django-environ
+Pillow
+dj-database-url
+gunicorn
+whitenoise
+django-filter
